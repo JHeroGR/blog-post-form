@@ -106,7 +106,7 @@ async function addNewPost() {
 <template>
     <div class="form-container">
         <form class="post-form" @submit.prevent="addNewPost">
-            <h2>New blog post</h2>
+            <h2>New Blog Post</h2>
 
             <div class="form-field">
                 <label for="form-title">Title</label>
