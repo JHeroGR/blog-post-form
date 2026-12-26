@@ -104,59 +104,206 @@ async function addNewPost() {
 </script>
 
 <template>
-    <div class="container">
-    <form @submit.prevent="addNewPost">
-        <label for="form-title">Title</label>
-        <input id="form-title" v-model="title" type="text" placeholder="Enter a title" />
+    <div class="form-container">
+        <form class="post-form" @submit.prevent="addNewPost">
+            <h2>New blog post</h2>
 
-        <br>
+            <div class="form-field">
+                <label for="form-title">Title</label>
+                <input id="form-title" v-model="title" type="text" placeholder="Enter a title" />
+            </div>
 
-        <label for="form-excerpt">Excerpt</label>
-        <textarea id="form-excerpt" v-model="excerpt" placeholder="Enter an excerpt"></textarea>
+            <div class="form-row">
+             <div class="form-field">
+                <label for="form-excerpt">Excerpt</label>
+                <input id="form-excerpt" v-model="excerpt" rows="4" placeholder="Enter an excerpt" />
+            </div>
 
-        <br>
-        
-        <label for="form-category">Category</label>
-        <select id="form-category" v-model.number="category">
-            <option :value="1">Development</option>
-            <option :value="2">Design</option>
-            <option :value="3">Blog</option>
-            <option :value="4">Game</option>
-        </select>
+                <div class="form-field">
+                    <label for="form-category">Category</label>
+                    <select id="form-category" v-model.number="category">
+                        <option :value="1">Development</option>
+                        <option :value="2">Design</option>
+                        <option :value="3">Blog</option>
+                        <option :value="4">Game</option>
+                    </select>
+                </div>
 
-        <br>
-        
-        <label for="form-featured">
-            <input id="form-featured" v-model="featured" type="checkbox" />
-            Featured
-        </label>
+                <div class="form-field">
+                    <label for="form-published-date">Published at</label>
+                    <input id="form-published-date" v-model="publishedDate" type="date" />
+                </div>
 
-        <br>
-        
-        <label for="form-published-date">Published at</label>
-        <input id="form-published-date" v-model="publishedDate" type="date" />
+                                <div class="form-field">
+                    <label for="form-read-time">Read time</label>
+                    <input id="form-read-time" v-model="readTime" type="text" placeholder="5 minutes read" />
+                </div>
 
-        <br>
-        
-        <label for="form-read-time">Read time</label>
-        <input id="form-read-time" v-model="readTime" type="text" placeholder="5 minutes read" />
+            </div>
 
-        <br>
-        
-        <label for="form-section-heading">Section heading</label>
-        <input id="form-section-heading" v-model="sectionHeading" type="text" placeholder="Enter a section heading" />
+            <div class="form-row">
+                <label class="featured-field" for="form-featured">
+                    <input id="form-featured" v-model="featured" type="checkbox" />
+                    Latest Post?
+                </label>
+            </div>
 
-        <br>
-        
-        <label for="form-section-content">Section content</label>
-        <textarea id="form-section-content" v-model="sectionContent" placeholder="Write the section content"></textarea>
+            <div class="form-field">
+                <label for="form-section-heading">Section heading</label>
+                <input id="form-section-heading" v-model="sectionHeading" type="text" placeholder="Enter a section heading" />
+            </div>
 
-        <br>
-        
-        <button class="btn theme-primary btn-subtle" :disabled="isSaving" type="submit">{{ isSaving ? 'Saving...' : 'New Post' }}</button>
+            <div class="form-field">
+                <label for="form-section-content">Section content</label>
+                <textarea id="form-section-content" v-model="sectionContent" rows="7" placeholder="Write the section content"></textarea>
+            </div>
 
-        <p v-if="errorMessage" class="error">{{ errorMessage }}</p>
-        <p v-if="successMessage" role="status">{{ successMessage }}</p>
-    </form>
+            <button class="submit-button" :disabled="isSaving" type="submit">
+                {{ isSaving ? 'Saving...' : 'Post' }}
+            </button>
+
+            <p v-if="errorMessage" class="error">{{ errorMessage }}</p>
+            <p v-if="successMessage" class="success" role="status">{{ successMessage }}</p>
+        </form>
     </div>
 </template>
+
+<style scoped>
+* {
+    box-sizing: border-box;
+}
+
+.form-container {
+    max-width: 760px;
+    margin: 32px auto;
+    padding: 0 16px;
+}
+
+.post-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px;
+    border: 1px solid #dfe3ea;
+    border-radius: 10px;
+    background: #303030;
+    box-shadow: 0 4px 16px rgba(31, 41, 55, 0.08);
+}
+
+.post-form h2 {
+    margin: 0 0 4px;
+    color: #dfdfdf;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-field label,
+.featured-field {
+    color: #dfdfdf;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+    width: 100%;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    background: #242424;
+    color: #dfdfdf;
+    font: inherit;
+}
+
+.form-field input,
+.form-field select {
+    height: 42px;
+    padding: 0 11px;
+}
+
+.form-field textarea {
+    resize: vertical;
+    padding: 10px 11px;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+    border-color: #5b67d8;
+    outline: 2px solid #e8eaff;
+}
+
+.featured-field {
+    display: flex;
+    height: 42px;
+    align-items: center;
+    align-self: end;
+    gap: 8px;
+}
+
+.featured-field input {
+    width: 16px;
+    height: 16px;
+}
+
+.submit-button {
+    align-self: flex-start;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 6px;
+    background: #5b67d8;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.submit-button:hover:not(:disabled) {
+    background: #4c57bd;
+}
+
+.submit-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.error {
+    margin: 0;
+    color: #b42318;
+}
+
+.success {
+    margin: 0;
+    color: #18794e;
+}
+
+@media (max-width: 600px) {
+    .form-container {
+        margin: 16px auto;
+        padding: 0 10px;
+    }
+
+    .post-form {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .submit-button {
+        width: 100%;
+    }
+}
+</style>
